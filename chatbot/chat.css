@@ -1,0 +1,269 @@
+@import url("https://fonts.googleapis.com/css?family=Chivo:700");
+
+/* TikTok @Code The World */
+
+body {
+  height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: #333;
+  font-size: 1.2em;
+}
+
+.container {
+  position: relative;
+  animation: float 3s infinite alternate;
+}
+@keyframes float {
+  from {
+    transform: translateY(0.5em);
+  }
+
+  to {
+    transform: translateY(-0.5em);
+  }
+}
+.hiddenButton{
+  display: none;
+}
+
+button{
+  position: absolute;
+  background: rgb(255, 255, 0);
+  text-decoration: none;
+  font-family: "Chivo";
+	font-weight: bold;
+  font-size: 20px;
+  color: black;
+  padding: auto;
+  border-radius: 10px;
+  border: 2;
+}
+
+button:hover {
+  z-index: 2;
+  cursor: pointer;
+  border: none;
+	transition: 0.5s;
+	color: #ffffff;
+	
+}
+.chat-bubble {
+  position: absolute;
+  width: 100%;
+  color: white;
+  left: 50%;
+  bottom: 100%;
+  text-align: center;
+  transform: translateX(-50%);
+  margin-bottom: 6em;
+  font-family: "Chivo";
+}
+.circle-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.circle{
+  width: 7px;
+  height: 7px;
+  transform: translate(-0.3em, -5.5em);
+  background: white;
+  border-radius: 50%;
+  position: relative;
+  margin-left: 10px;
+}
+
+input {
+  background: gray;
+  font-size: 1em;
+  font-family: "Chivo";
+  padding: 2em;
+  border: 1;
+  border-radius: 0.2em;
+  outline: 1;
+  transition: background 0.3s;
+  transform: translateY(-8%);
+}
+
+input::placeholder {
+  color: #00000080;
+}
+
+.man {
+  background: rgb(220, 220, 220);
+  color: white;
+}
+
+.man * {
+  transition: all 0.3s;
+}
+
+.man>* {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+}
+
+.head {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: inherit;
+  border-radius: 100px;
+  box-shadow: 0 0 12px #424242;
+  transform: translate(-50%, 15%);
+  /*transition: all 0.3s background 2.4s 1.1s;*/
+  z-index: -1;
+}
+
+.face {
+  margin-bottom: 1%;
+  background: none;
+}
+
+.eyes-l,
+.eyes-r {
+  width: 30%;
+  height: 45%;
+  background: #333;
+  border-radius: 100%;
+  position: absolute;
+  bottom: 2em;
+}
+
+.eyes-l {
+  right: 85%;
+}
+
+.eyes-r {
+  left: 85%;
+}
+
+.mouth {
+  width: 1.7em;
+  height: 1em;
+  border-radius: 50%;
+  border: 0.25em solid #333;
+  transform: translateY(-5%) ;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.face .mouth--open {
+  border-top: 0.2em solid #333;
+  height: 0.2em;
+}
+
+.hands-r,
+.hands-l {
+  color: inherit;
+  width: 1.8em;
+  height: 2em;
+  background: rgb(220, 220, 220);
+  border-radius: 25px;
+  box-shadow: 0 4px 4px #3333334d;
+  
+}
+
+.hands-r {
+  transform: translate(2.0em, 1em) rotate(3deg);
+}
+
+.hands-l {
+  transform: translate(-3.8em, 1em) rotate(-3deg);
+}
+
+.legs-l,
+.legs-r {
+  color: inherit;
+  width: 1.8em;
+  height: 3.5em;
+  background: rgb(220, 220, 220);
+  border-radius: 25px;
+  box-shadow: 0 4px 4px #3333334d;
+  z-index: -1;
+}
+
+.legs-r {
+  transform: translate(0.1em, 8em);
+}
+
+.legs-l {
+  transform: translate(-2em, 8em);
+}
+input:focus {
+  position: relative;
+  background: white;
+  
+}
+
+input:focus+.man {
+ 
+  & .mouth {
+    transform: translateY(10%) scale(50%, 70%);
+    border-radius: 50%;
+    background-color: #333;
+    transition: 0.2s;
+  } 
+  & .hands-r, .hands-l{
+    transform-origin: bottom; 
+    border-bottom-left-radius: 46%;
+    border-bottom-right-radius: 46%;
+    z-index: -2;
+  }
+  & .hands-r{
+    animation: hands-r 1.5s infinite alternate;
+  }
+  & .hands-l{
+    animation: hands-l 1.5s infinite alternate;
+  }
+  & .legs-r, .legs-l{
+    transform-origin: top; 
+  }
+  & .legs-r{
+    animation: legs-r 1.5s infinite alternate;
+  }
+  & .legs-l{
+    animation: legs-l 1.5s infinite alternate;
+  }
+
+}
+
+@keyframes hands-r {
+  from {
+    transform: translate(1.1em) rotate(60deg) scaleY(2);
+  }
+  to {
+    transform: translate(1.1em) rotate(30deg) scaleY(2);
+  }
+}
+
+@keyframes hands-l {
+  from {
+    transform: translate(-3em) rotate(-60deg) scaleY(2);
+  }
+  to {
+    transform: translate(-3em) rotate(-30deg) scaleY(2);
+  }
+}
+
+@keyframes legs-l {
+  from {
+    transform: translate(-2em, 8em) rotate(3deg);
+  }
+  to {
+    transform: translate(-2em, 8em) rotate(35deg);
+  }
+}
+@keyframes legs-r {
+  from {
+    transform: translate(0em, 8em) rotate(-3deg);
+  }
+  to {
+    transform: translate(0em, 8em) rotate(-35deg);
+  }
+}
