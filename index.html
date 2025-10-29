@@ -3,75 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Jacques+Francois+Shadow&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
     
-    <link rel="stylesheet" href="home.css">
-    <title>Document</title>
 </head>
 <body>
-    <section id="landing1" style="background-image: url(assets/bg1.png);">
-        <div class="nav">
+
+    <!-- NAVBAR -->
+    <div class="top">
+    <nav class="navbar">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#header">HOME</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#portofolio">PORTOFOLIO</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <!-- MENU -->
+    <div id="menu" class="menu">
+        <i class="fa-regular fa-user"></i>
+        <div id="menu-content" class="menu-content">
             <ul>
-                <li><a href="#landing1">HOME</a></li>
-                <li><a href="#landing2">ABOUT</a></li>
-                <li><a href="#landing3">PORTOFOLIO</a></li>
-                <li><a href="#contact">CONTACT</a></li>
+                <li><a href="#"><i class="fa fa-robot"></i> Chatbot</a></li>
+                <li><a href="#"><i class="fa fa-cog"></i> Settings</a></li>
+                <li><a href="#"><i class="fa fa-sign-out"></i> Logout</a></li>
             </ul>
         </div>
-        <div id="profile" class="profile">
-            <i class="fa-regular fa-user"></i>
-            <div id="menu" class="menu">
-                <ul>
-                    <li><a href="chatbot/chat.html"><i class="fa fa-user"></i> Chatbot</a></li>
-                    <li><a href="#settings"><i class="fa fa-cog"></i> Settings</a></li>
-                    <li><a href="#logout"><i class="fa fa-sign-out"></i> Logout</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="hero">
-            <img src="assets/awan1.png" alt="" class="awan1">
-            <img src="assets/awan1.png" alt="" class="awan2">
-            <img src="assets/awan2.png" alt="" class="awan3">
-            <img src="assets/awan2.png" alt="" class="awan4">
-            <img src="assets/awan1.png" alt="" class="awan5">
+    </div>
+    </div>
 
+    <!-- HEADER / HERO -->
+    <header id="header" class="hero-section">
+        <div class="hero-content">
+            <img src="assets/pohon.gif" alt="pohon" class="pohon">
+            <img src="assets/awan1.png" alt="awan1" class="awan1">  
+            <img src="assets/awan1.png" alt="awan1" class="awan2">  
+            <h1>My <br>Portofolio</h1>
+            
         </div>
-        <div class="hero-mini">
-            <img src="assets/pohon.gif" alt="" class="pohon">
-        </div>
-        <h1 class="judul">My <br>Portofolio</h1>
-    </section>
-    <section id="landing2" style="background-image: url(assets/bg1.png);">
-        <div class="hero2">
-            <img src="assets/gunung.png" alt="" class="gunung1">
-            <img src="assets/gunung.png" alt="" class="gunung2">
-            <img src="assets/awan1.png" alt="" class="awan6">
-            <img src="assets/awan2.png" alt="" class="awan7">
-            <img src="assets/awan1.png" alt="" class="awan8">
-            <img src="assets/serpihan1.png" alt="" class="serpihan1">
-            <img src="assets/serpihan2.png" alt="" class="serpihan2">
-            <img src="assets/serpihan1.png" alt="" class="serpihan3">
+    </header>
 
-            <div class="papan">
-                <div class="papan1"></div>
-                <div class="papan2">
-                    <p>Rizqi Fatahillah Kautsar <br><br> S1 Teknik Informatika Universitas Muhammadiyah Bandung</p>
-                </div>
-            </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+        <h2>About Me</h2>
+        <img src="assets/gunung.png" alt="gunung1" class="gunung1">
+        
+        <div class="about-cards">
+            <div class="card">Skill 1</div>
+            <div class="card">Skill 2</div>
+            <div class="card">Skill 3</div>
         </div>
     </section>
-    <section id="landing3" class="landing3" style="background-image: url(assets/bg1.png);">        
-        <div class="hero3">
-            <img src="assets/awan1.png" alt="" class="awan9">
-            <div class="land"></div>
+
+
+    <!-- PORTFOLIO -->
+    <!-- <section id="portfolio" class="portfolio-section">
+        <h2>Portfolio</h2>
+        <div class="portfolio-container">
+            <div class="portfolio-item">Project 1</div>
+            <div class="portfolio-item">Project 2</div>
+            <div class="portfolio-item">Project 3</div>
         </div>
-    </section>
-    <footer>
-    </footer>
-    <script src="home.js"></script>
+    </section> -->
+
+
+    <!-- CONTACT -->
+    <!-- <section id="contact" class="contact-section">
+        <h2>Contact</h2>
+        <form action="#">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Message"></textarea>
+            <button type="submit" class="btn">Send</button>
+        </form>
+    </section> -->
+
+
+    <!-- FOOTER -->
+    <!-- <footer class="footer">
+        <p>© 2025 MyPortfolio | All Rights Reserved</p>
+    </footer> -->
+
+
+    <!-- SCRIPT -->
+    <script src="script.js"></script>
+    
 </body>
 </html>
